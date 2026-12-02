@@ -32,13 +32,15 @@ jobs:
       - run: |
           mkdir -p site
           cp frontend/public.html site/index.html
-          cp frontend/public.js frontend/economic-search.js frontend/documents.json site/
+          cp frontend/public.js frontend/forecast.js frontend/economic-search.js frontend/documents.json site/
           cp frontend/index.html site/directory.html
           sed -i 's/href="index.html"/href="directory.html"/' site/index.html
           sed -i 's@<p><a href="records.html">[^<]*</a></p>@@;s/href="public.html"/href="index.html"/' site/directory.html
           touch site/.nojekyll
       - name: Build economic data snapshot
         run: python -m backend.economic_snapshot site
+      - name: Evaluate time-series models
+        run: python -m backend.forecast_analysis site
       - name: Ingest official PDF sources
         run: python -m backend.public_ingestion frontend/documents.json site
       - name: Keep SQL database as internal workflow artifact
@@ -50,5 +52,7 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+      - name: Allow artifact metadata propagation
+        run: sleep 20
       - uses: actions/deploy-pages@v4
         id: deployment
