@@ -11,7 +11,7 @@ assert.equal(queryEconomic("compare debt and GDP",snapshot).results.length,2);
 assert.equal(queryEconomic("2005 debt as % of GDP",snapshot).results.length,1);
 assert.equal(queryEconomic("1999 debt",snapshot).results[0].rows.length,0);
 assert.ok(queryEconomic("forecast debt",snapshot).error);
-assert.ok(queryEconomic("debt in KES",snapshot).error);
+assert.equal(queryEconomic("debt in KES",snapshot).results[0].rows.length,0);
 assert.ok(queryEconomic("2026 budget",snapshot).error);
 console.log("11 economic search assertions passed (synthetic fixtures).");
 
@@ -36,3 +36,6 @@ assert.equal(queryEconomic("average debt",recent).results[0].summary,60);
 assert.equal(queryEconomic("compare debt and GDP",recent).results[0].rows.length,1);
 assert.equal(queryEconomic("2024 to 2027 debt",recent).results[0].rows.length,4);
 console.log("6 recent IMF search assertions passed (synthetic fixtures).");
+
+recent["IMF.GGXWDG_NGDP"].all_rows[1].debt_kes=12e12;
+assert.equal(queryEconomic("2025 debt in KES",recent).results[0].rows[0].debt_kes,12e12);

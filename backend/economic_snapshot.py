@@ -11,7 +11,7 @@ from pathlib import Path
 import httpx
 from backend.imf_weo import retrieve as retrieve_weo
 
-INDICATORS = ("NY.GDP.MKTP.KD.ZG", "FP.CPI.TOTL.ZG", "SP.POP.TOTL", "SL.UEM.TOTL.ZS", "NY.GDP.PCAP.CD", "GC.DOD.TOTL.GD.ZS", "GC.REV.XGRT.GD.ZS", "GC.XPN.TOTL.GD.ZS")
+INDICATORS = ("NY.GDP.MKTP.KD.ZG", "FP.CPI.TOTL.ZG", "SP.POP.TOTL", "SL.UEM.TOTL.ZS", "NY.GDP.PCAP.CD", "NY.GDP.MKTP.CN", "GC.DOD.TOTL.GD.ZS", "GC.REV.XGRT.GD.ZS", "GC.XPN.TOTL.GD.ZS")
 
 def normalize(payload, code):
     if not isinstance(payload, list) or len(payload) < 2 or not isinstance(payload[1], list):
@@ -65,6 +65,8 @@ def build(out):
             except (httpx.HTTPError, ValueError, TypeError, KeyError, AttributeError) as exc:
                 item["error"] = type(exc).__name__
             data[code] = item
+    from backend.nominal_debt import attach_amounts
+    attach_amounts(data,now.year)
     (out / "imf-acquisition-audit.json").write_text(json.dumps({"sdmx_attempt_errors":attempts,"series":{k:{a:b for a,b in v.items() if a not in ("rows","all_rows")} for k,v in data.items() if k.startswith("IMF.")}},indent=2),encoding="utf-8")
     (out / "economic-snapshot.json").write_text(json.dumps(data, allow_nan=False), encoding="utf-8")
     with (out / "economic-snapshot.csv").open("w", newline="", encoding="utf-8") as handle:
@@ -78,6 +80,11 @@ def build(out):
         for code,item in data.items():
             if code.startswith("IMF."):
                 for row in item.get("all_rows",[]):writer.writerow([code,row["year"],row["value"],row["classification"],item["source"],item["retrieved_at"]])
+    with (out / "imf-debt-amounts.csv").open("w",newline="",encoding="utf-8") as f:
+        writer=csv.writer(f);writer.writerow(["year","debt_percent_gdp","derived_debt_kes","classification","source"])
+        for row in data.get("IMF.GGXWDG_NGDP",{}).get("all_rows",[]):
+            if "debt_kes" in row:writer.writerow([row["year"],row["value"],row["debt_kes"],row["amount_classification"],"IMF WEO; derived from same-response nominal GDP"])
+    print(json.dumps({"nominal_debt_audit":data.get("IMF.GGXWDG_NGDP",{}).get("amount_audit")}))
     print(json.dumps({code:{"published_years":len(item.get("all_rows",[])),"first_published_year":min((r["year"] for r in item.get("all_rows",[])),default=None),"last_published_year":max((r["year"] for r in item.get("all_rows",[])),default=None),"research_cutoff":item.get("research_cutoff")} for code,item in data.items() if code.startswith("IMF.")}))
     print(json.dumps({code: {"status":item["status"],"observations":len(item["rows"])} for code,item in data.items()}))
 

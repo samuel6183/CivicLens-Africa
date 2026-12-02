@@ -14,7 +14,8 @@ function queryEconomic(query,snapshot){
  const years=[...q.matchAll(/\b(?:19|20)\d{2}\b/g)].map(m=>Number(m[0]));
  if(years.length>2||years.length===2&&years[0]>years[1])return {error:"Enter one year or an ascending year range."};
  if(/\b(forecast|predict|prediction|projected|forecasted)\b/.test(q))return {error:"Forecasts are not supported. Search historical observations."};
- if(/\b(ksh|kes|shillings|usd|dollars|nominal)\b/.test(q)&&/\bdebt\b/.test(q))return {error:"Debt is available as a percentage of GDP, not a currency amount."};
+ if(/\b(usd|dollars)\b/.test(q)&&/\bdebt\b/.test(q))return {error:"Debt currency amounts are available in Kenyan shillings only."};
+ const wantsKES=/\b(ksh|kes|shillings|nominal|amount)\b/.test(q)&&/\bdebt\b/.test(q);
  const op=/\b(highest|maximum|peak)\b/.test(q)?"max":/\b(lowest|minimum)\b/.test(q)?"min":/\b(average|mean)\b/.test(q)?"mean":/\b(latest|recent)\b/.test(q)?"latest":"rows";
  // Remove compound names before testing overlapping aliases.
  const chosen=[];
@@ -31,6 +32,7 @@ function queryEconomic(query,snapshot){
   if(rows.length&&op==="min")selected=rows.filter(r=>r.value===Math.min(...rows.map(x=>x.value)));
   if(rows.length&&op==="latest")selected=rows.filter(r=>r.classification!=="projection").slice(-1);
   if(rows.length&&op==="mean")summary=rows.reduce((s,r)=>s+r.value,0)/rows.length;
+  if(wantsKES&&ind.code==="IMF.GGXWDG_NGDP"&&!selected.some(r=>Number.isFinite(r.debt_kes)))return {...ind,rows:[],summary:null,op,published,coverage:0,requested:null,note:"Currency scale validation unavailable."};
   return {...ind,rows:selected,summary,op,published,coverage:rows.length,requested:years.length? (years[1]??years[0])-years[0]+1:null,retrieved:item.retrieved_at, note:item.note};
  })};
 }
@@ -51,6 +53,7 @@ if(typeof document!=="undefined"){
  let cache,serial=0;
  const add=(parent,tag,t)=>{const el=document.createElement(tag);el.textContent=t;parent.append(el);return el};
  const fmt=v=>v.toLocaleString(undefined,{maximumFractionDigits:2});
+ const money=v=>"KSh "+fmt(v/1e12)+" trillion";
  form.addEventListener("submit",async e=>{
   e.preventDefault();const id=++serial;out.replaceChildren();add(out,"p","Searching published economic data…");
   try{
@@ -83,12 +86,12 @@ if(typeof document!=="undefined"){
    }
    for(const r of result.results){
     const card=add(out,"article","");add(card,"h3","Kenya · "+r.label);add(card,"small",r.provider+" · "+r.unit);
-    if(!r.rows.length){add(card,"p","No matching "+(r.published?"published":"research-eligible")+" observation is available. No value invented.");continue;}
+    if(!r.rows.length){add(card,"p","No matching "+(r.published?"published":"research-eligible")+" observation is available. No value invented.");if(r.note)add(card,"p",r.note);continue;}
     if(r.summary!==null)add(card,"h2","Mean: "+fmt(r.summary)+" "+r.unit);
-    else if(r.rows.length===1){add(card,"h2",r.rows[0].year+": "+fmt(r.rows[0].value)+" "+r.unit);if(r.published)add(card,"p","Source status: "+(r.rows[0].classification||"unverified").replaceAll("_"," "));}
+    else if(r.rows.length===1){add(card,"h2",r.rows[0].year+": "+fmt(r.rows[0].value)+" "+r.unit);if(Number.isFinite(r.rows[0].debt_kes)){add(card,"h2",money(r.rows[0].debt_kes));add(card,"p","Derived IMF debt amount · "+r.rows[0].amount_classification.replaceAll("_"," ")+" · not a directly reported Treasury figure.");}if(r.published)add(card,"p","Source status: "+(r.rows[0].classification||"unverified").replaceAll("_"," "));}
     else{
-     const table=add(card,"table",""), header=add(table,"tr","");add(header,"th","Year");add(header,"th",r.unit);if(r.published)add(header,"th","Source status");
-     for(const row of r.rows){const tr=add(table,"tr","");add(tr,"td",row.year);add(tr,"td",fmt(row.value));if(r.published)add(tr,"td",(row.classification||"unverified").replaceAll("_"," "));}
+     const table=add(card,"table",""), header=add(table,"tr","");add(header,"th","Year");add(header,"th",r.unit);const amounts=r.rows.some(row=>Number.isFinite(row.debt_kes));if(amounts)add(header,"th","Derived debt (KSh trillion)");if(r.published)add(header,"th","Source status");
+     for(const row of r.rows){const tr=add(table,"tr","");add(tr,"td",row.year);add(tr,"td",fmt(row.value));if(amounts)add(tr,"td",Number.isFinite(row.debt_kes)?fmt(row.debt_kes/1e12):"Unavailable");if(r.published)add(tr,"td",(row.classification||"unverified").replaceAll("_"," "));}
     }
     add(card,"p",r.coverage+" available annual observations"+(r.requested!==null?" of "+r.requested+" requested years":"")+" · "+(r.op==="rows"?(r.published?"Published IMF series (may include estimates and projections)":"Historical data"):r.op==="mean"?"Arithmetic mean":r.op==="max"?"Maximum":r.op==="min"?"Minimum":"Latest available"));
     if(r.retrieved)add(card,"small","Retrieved "+r.retrieved.slice(0,10));
