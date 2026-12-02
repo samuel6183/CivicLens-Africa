@@ -1,0 +1,16 @@
+"use strict";
+const assert=require("node:assert/strict");
+const {queryEconomic}=require("../frontend/economic-search.js");
+const snapshot={"IMF.GGXWDG_NGDP":{rows:[{year:2005,value:41},{year:2006,value:42}]},"FP.CPI.TOTL.ZG":{rows:[{year:2020,value:5},{year:2021,value:6}]},"NY.GDP.MKTP.KD.ZG":{rows:[{year:2010,value:8},{year:2025,value:4}]}};
+assert.equal(queryEconomic("2005 debt",snapshot).results[0].rows[0].value,41);
+assert.equal(queryEconomic("2020 inflation",snapshot).results[0].rows[0].value,5);
+assert.equal(queryEconomic("2010 to 2025 GDP",snapshot).results[0].rows.length,2);
+assert.equal(queryEconomic("highest inflation year",snapshot).results[0].rows[0].year,2021);
+assert.equal(queryEconomic("average debt",snapshot).results[0].summary,41.5);
+assert.equal(queryEconomic("compare debt and GDP",snapshot).results.length,2);
+assert.equal(queryEconomic("2005 debt as % of GDP",snapshot).results.length,1);
+assert.equal(queryEconomic("1999 debt",snapshot).results[0].rows.length,0);
+assert.ok(queryEconomic("forecast debt",snapshot).error);
+assert.ok(queryEconomic("debt in KES",snapshot).error);
+assert.ok(queryEconomic("2026 budget",snapshot).error);
+console.log("11 economic search assertions passed (synthetic fixtures).");
