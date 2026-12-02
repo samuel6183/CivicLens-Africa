@@ -22,7 +22,7 @@
     "title": "2025/26 Budget Statement",
     "publisher": "National Treasury",
     "category": "Public finance",
-    "url": "https://www.treasury.go.ke/sites/default/files/Budget%20Speech/Budget%20Statement%20for%20the%20FY%202025_26%20Budget...pdf",
+    "url": "https://www.treasury.go.ke/wp-content/uploads/2025/06/Budget-Statement-for-the-FY-2025_26-Budget...pdf",
     "summary": "Budget policy highlights and revenue measures.",
     "published_date": ""
   },
@@ -51,6 +51,33 @@
     "category": "Public finance",
     "url": "https://cob.go.ke/publications/consolidated-county-budget-implementation-review-reports/",
     "summary": "Publication library including annual county expenditure reviews.",
+    "published_date": ""
+  },
+  {
+    "country": "KE",
+    "title": "2025/26 Budget Summary",
+    "publisher": "National Treasury",
+    "category": "Public finance",
+    "url": "https://www.treasury.go.ke/wp-content/uploads/2025/06/Budget-Summary-for-the-FY-2025-26F.pdf",
+    "summary": "Budget estimates and supporting fiscal information.",
+    "published_date": ""
+  },
+  {
+    "country": "KE",
+    "title": "2026 Economic Survey — popular version",
+    "publisher": "Kenya National Bureau of Statistics",
+    "category": "Economy",
+    "url": "https://www.knbs.or.ke/wp-content/uploads/2026/04/2026-Economic-Survey-Popular-version.pdf",
+    "summary": "Condensed official economic survey.",
+    "published_date": ""
+  },
+  {
+    "country": "KE",
+    "title": "2026 Kenya Facts and Figures",
+    "publisher": "Kenya National Bureau of Statistics",
+    "category": "Economy",
+    "url": "https://www.knbs.or.ke/wp-content/uploads/2026/04/2026-Facts-and-Figures.pdf",
+    "summary": "Official statistical reference booklet.",
     "published_date": ""
   }
 ]
