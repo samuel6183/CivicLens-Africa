@@ -1,0 +1,1021 @@
+{
+  "FP.CPI.TOTL.ZG": {
+    "acquisition": "json",
+    "acquisition_url": "https://api.worldbank.org/v2/country/KEN/indicator/FP.CPI.TOTL.ZG?format=json&date=1980%3A2026&per_page=100&source=2",
+    "retrieved_at": "2026-12-02T16:48:16.818377+00:00",
+    "rows": [
+      {
+        "value": 13.8581814562483,
+        "year": 1980
+      },
+      {
+        "value": 11.6030534351142,
+        "year": 1981
+      },
+      {
+        "value": 20.6667146662827,
+        "year": 1982
+      },
+      {
+        "value": 11.3977827368522,
+        "year": 1983
+      },
+      {
+        "value": 10.284098213138,
+        "year": 1984
+      },
+      {
+        "value": 13.0065664218827,
+        "year": 1985
+      },
+      {
+        "value": 2.53427598892888,
+        "year": 1986
+      },
+      {
+        "value": 8.63767318980083,
+        "year": 1987
+      },
+      {
+        "value": 12.2649630481581,
+        "year": 1988
+      },
+      {
+        "value": 13.7893172763882,
+        "year": 1989
+      },
+      {
+        "value": 17.7818144299199,
+        "year": 1990
+      },
+      {
+        "value": 20.0844955754631,
+        "year": 1991
+      },
+      {
+        "value": 27.3323644475783,
+        "year": 1992
+      },
+      {
+        "value": 45.9788813036218,
+        "year": 1993
+      },
+      {
+        "value": 28.8143894306731,
+        "year": 1994
+      },
+      {
+        "value": 1.55432816055008,
+        "year": 1995
+      },
+      {
+        "value": 8.86408741577522,
+        "year": 1996
+      },
+      {
+        "value": 11.3618450505783,
+        "year": 1997
+      },
+      {
+        "value": 6.72243650753927,
+        "year": 1998
+      },
+      {
+        "value": 5.74200109520483,
+        "year": 1999
+      },
+      {
+        "value": 9.98002515350979,
+        "year": 2000
+      },
+      {
+        "value": 5.73859814341466,
+        "year": 2001
+      },
+      {
+        "value": 1.96130821739162,
+        "year": 2002
+      },
+      {
+        "value": 9.81569062979653,
+        "year": 2003
+      },
+      {
+        "value": 11.6240355442426,
+        "year": 2004
+      },
+      {
+        "value": 10.3127783574682,
+        "year": 2005
+      },
+      {
+        "value": 14.4537342081707,
+        "year": 2006
+      },
+      {
+        "value": 9.75888023027529,
+        "year": 2007
+      },
+      {
+        "value": 26.2398166445062,
+        "year": 2008
+      },
+      {
+        "value": 9.23412592394651,
+        "year": 2009
+      },
+      {
+        "value": 3.96138889115385,
+        "year": 2010
+      },
+      {
+        "value": 14.0224913014704,
+        "year": 2011
+      },
+      {
+        "value": 9.37777003547598,
+        "year": 2012
+      },
+      {
+        "value": 5.71749357037732,
+        "year": 2013
+      },
+      {
+        "value": 6.87815499275948,
+        "year": 2014
+      },
+      {
+        "value": 6.58215429284778,
+        "year": 2015
+      },
+      {
+        "value": 6.29724953814624,
+        "year": 2016
+      },
+      {
+        "value": 8.00564967709944,
+        "year": 2017
+      },
+      {
+        "value": 4.68980646776329,
+        "year": 2018
+      },
+      {
+        "value": 5.23963795764792,
+        "year": 2019
+      },
+      {
+        "value": 5.40516207933392,
+        "year": 2020
+      },
+      {
+        "value": 6.10793603659176,
+        "year": 2021
+      },
+      {
+        "value": 7.65986268272223,
+        "year": 2022
+      },
+      {
+        "value": 7.67139634029402,
+        "year": 2023
+      },
+      {
+        "value": 4.48978854243447,
+        "year": 2024
+      },
+      {
+        "value": 4.0693076061457,
+        "year": 2025
+      }
+    ],
+    "source": "https://api.worldbank.org/v2/country/KEN/indicator/FP.CPI.TOTL.ZG",
+    "status": "available"
+  },
+  "GC.REV.XGRT.GD.ZS": {
+    "acquisition": "json",
+    "acquisition_url": "https://api.worldbank.org/v2/country/KEN/indicator/GC.REV.XGRT.GD.ZS?format=json&date=1980%3A2026&per_page=100&source=2",
+    "retrieved_at": "2026-12-02T16:48:16.818377+00:00",
+    "rows": [
+      {
+        "value": 19.5621058827303,
+        "year": 2014
+      },
+      {
+        "value": 19.3515429430809,
+        "year": 2015
+      },
+      {
+        "value": 19.0657755266586,
+        "year": 2016
+      },
+      {
+        "value": 21.1458721961561,
+        "year": 2017
+      },
+      {
+        "value": 18.6789342149032,
+        "year": 2018
+      },
+      {
+        "value": 19.0978050742836,
+        "year": 2019
+      },
+      {
+        "value": 17.6588131025385,
+        "year": 2020
+      },
+      {
+        "value": 17.3452383502575,
+        "year": 2021
+      },
+      {
+        "value": 17.8826094865972,
+        "year": 2022
+      },
+      {
+        "value": 18.6388294257783,
+        "year": 2023
+      }
+    ],
+    "source": "https://api.worldbank.org/v2/country/KEN/indicator/GC.REV.XGRT.GD.ZS",
+    "status": "available"
+  },
+  "GC.XPN.TOTL.GD.ZS": {
+    "acquisition": "json",
+    "acquisition_url": "https://api.worldbank.org/v2/country/KEN/indicator/GC.XPN.TOTL.GD.ZS?format=json&date=1980%3A2026&per_page=100&source=2",
+    "retrieved_at": "2026-12-02T16:48:16.818377+00:00",
+    "rows": [
+      {
+        "value": 20.53749523364,
+        "year": 2014
+      },
+      {
+        "value": 20.7150711505236,
+        "year": 2015
+      },
+      {
+        "value": 22.1909797740547,
+        "year": 2016
+      },
+      {
+        "value": 25.1285090916527,
+        "year": 2017
+      },
+      {
+        "value": 23.6351781584909,
+        "year": 2018
+      },
+      {
+        "value": 18.7983198385291,
+        "year": 2019
+      },
+      {
+        "value": 19.9941461757389,
+        "year": 2020
+      },
+      {
+        "value": 23.5910069698036,
+        "year": 2021
+      },
+      {
+        "value": 25.0629334714739,
+        "year": 2022
+      },
+      {
+        "value": 27.8446410955634,
+        "year": 2023
+      }
+    ],
+    "source": "https://api.worldbank.org/v2/country/KEN/indicator/GC.XPN.TOTL.GD.ZS",
+    "status": "available"
+  },
+  "NY.GDP.MKTP.KD.ZG": {
+    "acquisition": "json",
+    "acquisition_url": "https://api.worldbank.org/v2/country/KEN/indicator/NY.GDP.MKTP.KD.ZG?format=json&date=1980%3A2026&per_page=100&source=2",
+    "retrieved_at": "2026-12-02T16:48:16.818377+00:00",
+    "rows": [
+      {
+        "value": 5.5919762059677,
+        "year": 1980
+      },
+      {
+        "value": 3.77354419402822,
+        "year": 1981
+      },
+      {
+        "value": 1.50647825757706,
+        "year": 1982
+      },
+      {
+        "value": 1.3090502411486,
+        "year": 1983
+      },
+      {
+        "value": 1.75521697703473,
+        "year": 1984
+      },
+      {
+        "value": 4.30056181879613,
+        "year": 1985
+      },
+      {
+        "value": 7.17755539065963,
+        "year": 1986
+      },
+      {
+        "value": 5.93710744420895,
+        "year": 1987
+      },
+      {
+        "value": 6.20318382314591,
+        "year": 1988
+      },
+      {
+        "value": 4.69034876792047,
+        "year": 1989
+      },
+      {
+        "value": 4.19205097155167,
+        "year": 1990
+      },
+      {
+        "value": 1.43834679171559,
+        "year": 1991
+      },
+      {
+        "value": -0.799493958641349,
+        "year": 1992
+      },
+      {
+        "value": 0.353197256227247,
+        "year": 1993
+      },
+      {
+        "value": 2.632784517837,
+        "year": 1994
+      },
+      {
+        "value": 4.40621652482287,
+        "year": 1995
+      },
+      {
+        "value": 4.14683926876013,
+        "year": 1996
+      },
+      {
+        "value": 0.474901921293579,
+        "year": 1997
+      },
+      {
+        "value": 3.29021372249065,
+        "year": 1998
+      },
+      {
+        "value": 2.30538859522412,
+        "year": 1999
+      },
+      {
+        "value": 0.599695390807426,
+        "year": 2000
+      },
+      {
+        "value": 3.77990649795343,
+        "year": 2001
+      },
+      {
+        "value": 0.546859530175595,
+        "year": 2002
+      },
+      {
+        "value": 2.93247554570904,
+        "year": 2003
+      },
+      {
+        "value": 5.10429977629738,
+        "year": 2004
+      },
+      {
+        "value": 5.90666607980057,
+        "year": 2005
+      },
+      {
+        "value": 6.47249430015484,
+        "year": 2006
+      },
+      {
+        "value": 6.85072976998784,
+        "year": 2007
+      },
+      {
+        "value": 0.232282744812977,
+        "year": 2008
+      },
+      {
+        "value": 3.30693981631089,
+        "year": 2009
+      },
+      {
+        "value": 8.05847360290906,
+        "year": 2010
+      },
+      {
+        "value": 5.1211061197056,
+        "year": 2011
+      },
+      {
+        "value": 4.56867961444982,
+        "year": 2012
+      },
+      {
+        "value": 3.7978483925754,
+        "year": 2013
+      },
+      {
+        "value": 5.02011100232484,
+        "year": 2014
+      },
+      {
+        "value": 4.96772112759767,
+        "year": 2015
+      },
+      {
+        "value": 4.21351706814744,
+        "year": 2016
+      },
+      {
+        "value": 3.83795817364721,
+        "year": 2017
+      },
+      {
+        "value": 5.64794640709219,
+        "year": 2018
+      },
+      {
+        "value": 5.11415885767801,
+        "year": 2019
+      },
+      {
+        "value": -0.272766327438816,
+        "year": 2020
+      },
+      {
+        "value": 7.59048947333467,
+        "year": 2021
+      },
+      {
+        "value": 4.85998104287999,
+        "year": 2022
+      },
+      {
+        "value": 5.71999241214208,
+        "year": 2023
+      },
+      {
+        "value": 4.66019594571891,
+        "year": 2024
+      },
+      {
+        "value": 4.63261093844984,
+        "year": 2025
+      }
+    ],
+    "source": "https://api.worldbank.org/v2/country/KEN/indicator/NY.GDP.MKTP.KD.ZG",
+    "status": "available"
+  },
+  "NY.GDP.PCAP.CD": {
+    "acquisition": "json",
+    "acquisition_url": "https://api.worldbank.org/v2/country/KEN/indicator/NY.GDP.PCAP.CD?format=json&date=1980%3A2026&per_page=100&source=2",
+    "retrieved_at": "2026-12-02T16:48:16.818377+00:00",
+    "rows": [
+      {
+        "value": 453.558973444809,
+        "year": 1980
+      },
+      {
+        "value": 412.883704225392,
+        "year": 1981
+      },
+      {
+        "value": 373.794835688888,
+        "year": 1982
+      },
+      {
+        "value": 335.037151735189,
+        "year": 1983
+      },
+      {
+        "value": 334.40283575753,
+        "year": 1984
+      },
+      {
+        "value": 319.503611010714,
+        "year": 1985
+      },
+      {
+        "value": 363.745117772717,
+        "year": 1986
+      },
+      {
+        "value": 386.630929992512,
+        "year": 1987
+      },
+      {
+        "value": 391.238771204282,
+        "year": 1988
+      },
+      {
+        "value": 374.489193682103,
+        "year": 1989
+      },
+      {
+        "value": 374.458992895562,
+        "year": 1990
+      },
+      {
+        "value": 344.722642127742,
+        "year": 1991
+      },
+      {
+        "value": 336.68139978696,
+        "year": 1992
+      },
+      {
+        "value": 228.998032843434,
+        "year": 1993
+      },
+      {
+        "value": 276.447871981244,
+        "year": 1994
+      },
+      {
+        "value": 340.064842175429,
+        "year": 1995
+      },
+      {
+        "value": 440.527078880876,
+        "year": 1996
+      },
+      {
+        "value": 466.723814611399,
+        "year": 1997
+      },
+      {
+        "value": 487.883239905452,
+        "year": 1998
+      },
+      {
+        "value": 433.721235701305,
+        "year": 1999
+      },
+      {
+        "value": 414.626365130846,
+        "year": 2000
+      },
+      {
+        "value": 410.700452474814,
+        "year": 2001
+      },
+      {
+        "value": 402.936385605382,
+        "year": 2002
+      },
+      {
+        "value": 442.898457253405,
+        "year": 2003
+      },
+      {
+        "value": 463.662781300121,
+        "year": 2004
+      },
+      {
+        "value": 523.456312433863,
+        "year": 2005
+      },
+      {
+        "value": 699.80237063381,
+        "year": 2006
+      },
+      {
+        "value": 840.201439476765,
+        "year": 2007
+      },
+      {
+        "value": 915.54435473604,
+        "year": 2008
+      },
+      {
+        "value": 1047.9678324485,
+        "year": 2009
+      },
+      {
+        "value": 1091.51873101194,
+        "year": 2010
+      },
+      {
+        "value": 1096.14499807675,
+        "year": 2011
+      },
+      {
+        "value": 1285.00536171512,
+        "year": 2012
+      },
+      {
+        "value": 1370.87885214659,
+        "year": 2013
+      },
+      {
+        "value": 1482.81566253497,
+        "year": 2014
+      },
+      {
+        "value": 1489.11959777284,
+        "year": 2015
+      },
+      {
+        "value": 1554.12610314423,
+        "year": 2016
+      },
+      {
+        "value": 1667.48447230835,
+        "year": 2017
+      },
+      {
+        "value": 1836.45275528993,
+        "year": 2018
+      },
+      {
+        "value": 1960.40808854893,
+        "year": 2019
+      },
+      {
+        "value": 1927.66459027849,
+        "year": 2020
+      },
+      {
+        "value": 2061.35622089594,
+        "year": 2021
+      },
+      {
+        "value": 2109.56288513137,
+        "year": 2022
+      },
+      {
+        "value": 1942.58802756191,
+        "year": 2023
+      },
+      {
+        "value": 2133.46193404026,
+        "year": 2024
+      },
+      {
+        "value": 2362.86091198611,
+        "year": 2025
+      }
+    ],
+    "source": "https://api.worldbank.org/v2/country/KEN/indicator/NY.GDP.PCAP.CD",
+    "status": "available"
+  },
+  "SL.UEM.TOTL.ZS": {
+    "acquisition": "json",
+    "acquisition_url": "https://api.worldbank.org/v2/country/KEN/indicator/SL.UEM.TOTL.ZS?format=json&date=1980%3A2026&per_page=100&source=2",
+    "retrieved_at": "2026-12-02T16:48:16.818377+00:00",
+    "rows": [
+      {
+        "value": 2.78,
+        "year": 1991
+      },
+      {
+        "value": 2.894,
+        "year": 1992
+      },
+      {
+        "value": 2.979,
+        "year": 1993
+      },
+      {
+        "value": 2.955,
+        "year": 1994
+      },
+      {
+        "value": 2.848,
+        "year": 1995
+      },
+      {
+        "value": 2.773,
+        "year": 1996
+      },
+      {
+        "value": 2.818,
+        "year": 1997
+      },
+      {
+        "value": 2.843,
+        "year": 1998
+      },
+      {
+        "value": 2.884,
+        "year": 1999
+      },
+      {
+        "value": 2.884,
+        "year": 2000
+      },
+      {
+        "value": 2.876,
+        "year": 2001
+      },
+      {
+        "value": 2.916,
+        "year": 2002
+      },
+      {
+        "value": 2.869,
+        "year": 2003
+      },
+      {
+        "value": 2.844,
+        "year": 2004
+      },
+      {
+        "value": 2.739,
+        "year": 2005
+      },
+      {
+        "value": 2.673,
+        "year": 2006
+      },
+      {
+        "value": 2.642,
+        "year": 2007
+      },
+      {
+        "value": 2.751,
+        "year": 2008
+      },
+      {
+        "value": 2.816,
+        "year": 2009
+      },
+      {
+        "value": 2.793,
+        "year": 2010
+      },
+      {
+        "value": 2.699,
+        "year": 2011
+      },
+      {
+        "value": 2.678,
+        "year": 2012
+      },
+      {
+        "value": 2.762,
+        "year": 2013
+      },
+      {
+        "value": 2.767,
+        "year": 2014
+      },
+      {
+        "value": 2.762,
+        "year": 2015
+      },
+      {
+        "value": 2.757,
+        "year": 2016
+      },
+      {
+        "value": 3.542,
+        "year": 2017
+      },
+      {
+        "value": 4.284,
+        "year": 2018
+      },
+      {
+        "value": 5.014,
+        "year": 2019
+      },
+      {
+        "value": 5.613,
+        "year": 2020
+      },
+      {
+        "value": 5.693,
+        "year": 2021
+      },
+      {
+        "value": 5.565,
+        "year": 2022
+      },
+      {
+        "value": 5.409,
+        "year": 2023
+      },
+      {
+        "value": 5.487,
+        "year": 2024
+      },
+      {
+        "value": 5.449,
+        "year": 2025
+      }
+    ],
+    "source": "https://api.worldbank.org/v2/country/KEN/indicator/SL.UEM.TOTL.ZS",
+    "status": "available"
+  },
+  "SP.POP.TOTL": {
+    "acquisition": "json",
+    "acquisition_url": "https://api.worldbank.org/v2/country/KEN/indicator/SP.POP.TOTL?format=json&date=1980%3A2026&per_page=100&source=2",
+    "retrieved_at": "2026-12-02T16:48:16.818377+00:00",
+    "rows": [
+      {
+        "value": 16018459,
+        "year": 1980
+      },
+      {
+        "value": 16601507,
+        "year": 1981
+      },
+      {
+        "value": 17206175,
+        "year": 1982
+      },
+      {
+        "value": 17846374,
+        "year": 1983
+      },
+      {
+        "value": 18514906,
+        "year": 1984
+      },
+      {
+        "value": 19201768,
+        "year": 1985
+      },
+      {
+        "value": 19901646,
+        "year": 1986
+      },
+      {
+        "value": 20616096,
+        "year": 1987
+      },
+      {
+        "value": 21356219,
+        "year": 1988
+      },
+      {
+        "value": 22118434,
+        "year": 1989
+      },
+      {
+        "value": 22892651,
+        "year": 1990
+      },
+      {
+        "value": 23646514,
+        "year": 1991
+      },
+      {
+        "value": 24382460,
+        "year": 1992
+      },
+      {
+        "value": 25117188,
+        "year": 1993
+      },
+      {
+        "value": 25857130,
+        "year": 1994
+      },
+      {
+        "value": 26601751,
+        "year": 1995
+      },
+      {
+        "value": 27344211,
+        "year": 1996
+      },
+      {
+        "value": 28101768,
+        "year": 1997
+      },
+      {
+        "value": 28888057,
+        "year": 1998
+      },
+      {
+        "value": 29733408,
+        "year": 1999
+      },
+      {
+        "value": 30642890,
+        "year": 2000
+      },
+      {
+        "value": 31619170,
+        "year": 2001
+      },
+      {
+        "value": 32629808,
+        "year": 2002
+      },
+      {
+        "value": 33652223,
+        "year": 2003
+      },
+      {
+        "value": 34713455,
+        "year": 2004
+      },
+      {
+        "value": 35796484,
+        "year": 2005
+      },
+      {
+        "value": 36904008,
+        "year": 2006
+      },
+      {
+        "value": 38036349,
+        "year": 2007
+      },
+      {
+        "value": 39206351,
+        "year": 2008
+      },
+      {
+        "value": 40408891,
+        "year": 2009
+      },
+      {
+        "value": 41598567,
+        "year": 2010
+      },
+      {
+        "value": 42758461,
+        "year": 2011
+      },
+      {
+        "value": 43888303,
+        "year": 2012
+      },
+      {
+        "value": 44986791,
+        "year": 2013
+      },
+      {
+        "value": 46051440,
+        "year": 2014
+      },
+      {
+        "value": 47088526,
+        "year": 2015
+      },
+      {
+        "value": 48139687,
+        "year": 2016
+      },
+      {
+        "value": 49197766,
+        "year": 2017
+      },
+      {
+        "value": 50207107,
+        "year": 2018
+      },
+      {
+        "value": 51202827,
+        "year": 2019
+      },
+      {
+        "value": 52217334,
+        "year": 2020
+      },
+      {
+        "value": 53219166,
+        "year": 2021
+      },
+      {
+        "value": 54252461,
+        "year": 2022
+      },
+      {
+        "value": 55339003,
+        "year": 2023
+      },
+      {
+        "value": 56432944,
+        "year": 2024
+      },
+      {
+        "value": 57532493,
+        "year": 2025
+      }
+    ],
+    "source": "https://api.worldbank.org/v2/country/KEN/indicator/SP.POP.TOTL",
+    "status": "available"
+  }
+}
