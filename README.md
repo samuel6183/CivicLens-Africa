@@ -1,5 +1,10 @@
 # CivicLens Africa | Public intelligence and economic data
 
+![Focus](https://img.shields.io/badge/Focus-Public%20Data-17698a) ![Scope](https://img.shields.io/badge/Scope-Research%20Prototype-405c87) ![Stack](https://img.shields.io/badge/Stack-Python%20%2B%20FastAPI-0d766e)
+
+**Explore:** [Case study](CASE_STUDY.md) · [Architecture](docs/architecture.md) · [Run locally](#try-locally)
+
+
 **Kenya-first public-data research prototype**
 
 [Read the complete technical case study](CASE_STUDY.md) · [Source catalogue](frontend/documents.json) · [Architecture](docs/architecture.md)
