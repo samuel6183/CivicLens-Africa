@@ -80,6 +80,8 @@ def analyse(data):
     coverage={k:len(data.get(k,{}).get("rows",[])) for k in KEYS}
     base={"coverage":coverage,"aligned_years":n,"sources":{k:data.get(k,{}).get("source") for k in KEYS},
           "note":"Revised IMF WEO historical estimates, not vintage data. Accounting residual is not a verified stock-flow adjustment. No causal or debt sustainability certification."}
+    batches={data.get(k,{}).get("batch_sha256") for k in KEYS}
+    if n and (None in batches or len(batches)!=1):return dict(base,status="inconsistent_source",reason="All debt drivers must come from the same SDMX response; mixed-source training blocked.",rows=[])
     if n<21:return dict(base,status="insufficient_data",reason="At least 21 contiguous matched years required.",rows=rows)
     split=n-5;results={}
     for h in (1,2,3):

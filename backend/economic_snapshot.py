@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import httpx
+from backend.imf_weo import retrieve as retrieve_weo
 
 INDICATORS = ("NY.GDP.MKTP.KD.ZG", "FP.CPI.TOTL.ZG", "SP.POP.TOTL", "SL.UEM.TOTL.ZS", "NY.GDP.PCAP.CD", "GC.DOD.TOTL.GD.ZS", "GC.REV.XGRT.GD.ZS", "GC.XPN.TOTL.GD.ZS")
 
@@ -41,10 +42,14 @@ def build(out):
             except (httpx.HTTPError, ValueError, TypeError, KeyError) as exc:
                 item["error"] = type(exc).__name__
             data[code] = item
+        weo, attempts = retrieve_weo(client, now)
+        data.update(weo)
         for indicator in ("GGXWDG_NGDP","NGDP","GGXONLB_NGDP","GGXCNL_NGDP"):
             url = f"https://www.imf.org/external/datamapper/api/v1/{indicator}/KEN"
             code = "IMF."+indicator
-            item = {"source": url, "retrieved_at": now.isoformat(), "rows": [], "status": "unavailable", "provider": "IMF WEO", "note": "Historical years through 2024 only; WEO estimates may be revised."}
+            if code in data and data[code]["status"] == "available":
+                continue
+            item = {"source": url, "retrieved_at": now.isoformat(), "rows": [], "status": "unavailable", "provider": "IMF WEO", "acquisition": "DataMapper", "note": "Historical years through 2024 only; WEO estimates may be revised."}
             try:
                 response = client.get(url)
                 response.raise_for_status()
@@ -54,6 +59,7 @@ def build(out):
             except (httpx.HTTPError, ValueError, TypeError, KeyError, AttributeError) as exc:
                 item["error"] = type(exc).__name__
             data[code] = item
+    (out / "imf-acquisition-audit.json").write_text(json.dumps({"sdmx_attempt_errors":attempts,"series":{k:{a:b for a,b in v.items() if a!="rows"} for k,v in data.items() if k.startswith("IMF.")}},indent=2),encoding="utf-8")
     (out / "economic-snapshot.json").write_text(json.dumps(data, allow_nan=False), encoding="utf-8")
     with (out / "economic-snapshot.csv").open("w", newline="", encoding="utf-8") as handle:
         writer = csv.writer(handle)
