@@ -40,11 +40,21 @@ jobs:
           cp frontend/index.html site/directory.html
           sed -i 's/href="index.html"/href="directory.html"/' site/index.html
           sed -i 's@<p><a href="records.html">[^<]*</a></p>@@;s/href="public.html"/href="index.html"/' site/directory.html
+          cp frontend/methodology.html frontend/sitemap.xml site/
           touch site/.nojekyll
       - name: Build economic data snapshot
         run: python -m backend.economic_snapshot site
       - name: Verify critical economic coverage before publication
         run: python -m backend.release_gate site
+      - name: Preserve data-quality diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: economic-quality-report
+          path: |
+            site/data-health.json
+            site/imf-acquisition-audit.json
+          if-no-files-found: warn
       - name: Evaluate time-series models
         run: python -m backend.forecast_analysis site
       - name: Evaluate debt-specific models and scenarios

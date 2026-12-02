@@ -34,7 +34,7 @@ def main(path):
         "series":{k:{"status":s.get("status"),"historical_count":len(s.get("rows",[])),
         "latest_historical_year":max((r["year"] for r in s.get("rows",[])),default=None),
         "latest_published_year":max((r["year"] for r in s.get("all_rows",s.get("rows",[]))),default=None),
-        "retrieved_at":s.get("retrieved_at")} for k,s in data.items()}}
+        "retrieved_at":s.get("retrieved_at"),"cache_status":s.get("cache_status","fresh")} for k,s in data.items()}}
     (path/"data-health.json").write_text(json.dumps(report,indent=2))
     print(json.dumps(report))
     if issues: raise SystemExit("Publication blocked: critical data quality check failed")
