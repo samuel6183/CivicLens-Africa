@@ -1,0 +1,18 @@
+[
+  {
+    "period": "2026-08",
+    "domestic_kes": 7668390000000,
+    "external_kes": 5799130000000,
+    "total_kes": 13467520000000,
+    "domestic_share": 56.93988202727748,
+    "external_share": 43.060117972722516,
+    "domestic_external_ratio": 1.3223345570801137,
+    "domestic_gdp_pct": 41.2,
+    "external_gdp_pct": 31.1,
+    "total_gdp_pct": 72.3,
+    "provider": "National Treasury",
+    "source": "https://pdmo.treasury.go.ke/publications/1/download",
+    "retrieved_at": "2026-12-02",
+    "classification": "reported; manually verified bulletin page 1"
+  }
+]

@@ -57,6 +57,7 @@ if(typeof document!=="undefined"){
  form.addEventListener("submit",async e=>{
   e.preventDefault();const id=++serial;out.replaceChildren();add(out,"p","Searching published economic data…");
   try{
+   if(/\b(domestic|internal|external|public debt|treasury debt|cbk debt)\b/i.test(input.value)||/\b(january|february|march|april|may|june|july|august|september|october|november|december)\b.*\bdebt\b/i.test(input.value)){await window.showOfficialDebt(input.value,out);return;}
    if(!cache){const response=await fetch("economic-snapshot.json",{cache:"no-cache"});if(!response.ok)throw Error("Unavailable");cache=await response.json();}
    if(id!==serial)return;
    const result=queryEconomic(input.value,cache);out.replaceChildren();
