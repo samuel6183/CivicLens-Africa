@@ -1,0 +1,2 @@
+"use strict";
+(async()=>{const el=document.getElementById("data-freshness");try{const r=await fetch("data-health.json",{cache:"no-cache"});if(!r.ok)throw Error();const a=await r.json();const hours=(Date.now()-Date.parse(a.checked_at))/3600000;el.textContent=(hours>48?"Refresh overdue · ":"Data checked · ")+a.checked_at.slice(0,10);el.title="Last successful quality check (UTC): "+a.checked_at;if(hours>48){el.style.background="#fff0db";el.style.color="#805000";}}catch(e){el.textContent="Data freshness unavailable";}})();
