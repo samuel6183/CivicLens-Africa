@@ -34,7 +34,18 @@ function queryEconomic(query,snapshot){
   return {...ind,rows:selected,summary,op,coverage:rows.length,requested:years.length? (years[1]??years[0])-years[0]+1:null,retrieved:item.retrieved_at, note:item.note};
  })};
 }
-if(typeof module!=="undefined")module.exports={queryEconomic};
+function compareSeries(x,y){
+ const map=new Map(y.rows.map(r=>[r.year,r.value]));
+ const pairs=x.rows.filter(r=>map.has(r.year)).map(r=>({year:r.year,x:r.value,y:map.get(r.year)}));
+ const n=pairs.length;
+ if(n<3)return {pairs,error:"At least three overlapping annual observations are required."};
+ const mx=pairs.reduce((s,p)=>s+p.x,0)/n,my=pairs.reduce((s,p)=>s+p.y,0)/n;
+ const xx=pairs.reduce((s,p)=>s+(p.x-mx)**2,0),yy=pairs.reduce((s,p)=>s+(p.y-my)**2,0),xy=pairs.reduce((s,p)=>s+(p.x-mx)*(p.y-my),0);
+ if(xx===0||yy===0)return {pairs,error:"Correlation is undefined for a constant series."};
+ const r=Math.max(-1,Math.min(1,xy/Math.sqrt(xx*yy))),slope=xy/xx;
+ return {pairs,r,slope,intercept:my-slope*mx,r2:r*r};
+}
+if(typeof module!=="undefined")module.exports={queryEconomic,compareSeries};
 if(typeof document!=="undefined"){
  const form=document.getElementById("economic-search"), input=document.getElementById("economic-query"), out=document.getElementById("economic-results");
  let cache,serial=0;
@@ -47,6 +58,29 @@ if(typeof document!=="undefined"){
    if(id!==serial)return;
    const result=queryEconomic(input.value,cache);out.replaceChildren();
    if(result.error){add(out,"p",result.error);return;}
+   if(result.results.length===2&&result.results.every(r=>r.op==="rows")){
+    const [x,y]=result.results, a=compareSeries(x,y),card=add(out,"article","");
+    add(card,"h3","Matched-year statistical comparison");
+    add(card,"p",x.label+" (X) vs "+y.label+" (Y) · "+a.pairs.length+" overlapping years");
+    if(a.error)add(card,"p",a.error);
+    else{
+     add(card,"h2","Pearson r = "+fmt(a.r)+" · R² = "+fmt(a.r2));
+     add(card,"p","OLS slope: "+fmt(a.slope)+" Y units per X unit; intercept: "+fmt(a.intercept));
+     add(card,"p","Coverage: "+a.pairs[0].year+"–"+a.pairs.at(-1).year+". Only matched years included.");
+     const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");
+     svg.setAttribute("viewBox","0 0 640 340");svg.setAttribute("role","img");svg.setAttribute("aria-label","Scatterplot of paired annual values with fitted regression line");svg.style.width="100%";svg.style.maxHeight="380px";card.append(svg);
+     const xmin=Math.min(...a.pairs.map(p=>p.x)),xmax=Math.max(...a.pairs.map(p=>p.x)),ymin=Math.min(...a.pairs.map(p=>p.y),a.intercept+a.slope*xmin,a.intercept+a.slope*xmax),ymax=Math.max(...a.pairs.map(p=>p.y),a.intercept+a.slope*xmin,a.intercept+a.slope*xmax);
+     const sx=v=>65+550*(v-xmin)/(xmax-xmin),sy=v=>275-245*(v-ymin)/(ymax-ymin);
+     const shape=(tag,attrs,t)=>{const el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);if(t!==undefined)el.textContent=t;svg.append(el);return el};
+     for(let i=0;i<=4;i++){const xv=xmin+(xmax-xmin)*i/4,yv=ymin+(ymax-ymin)*i/4;shape("line",{x1:65,y1:sy(yv),x2:615,y2:sy(yv),stroke:"#dce5ef"});shape("text",{x:58,y:sy(yv)+4,"text-anchor":"end","font-size":11},fmt(yv));shape("text",{x:sx(xv),y:295,"text-anchor":"middle","font-size":11},fmt(xv));}
+     shape("line",{x1:sx(xmin),y1:sy(a.intercept+a.slope*xmin),x2:sx(xmax),y2:sy(a.intercept+a.slope*xmax),stroke:"#64748b","stroke-dasharray":"5 4","stroke-width":2});
+     for(const p of a.pairs){const c=shape("circle",{cx:sx(p.x),cy:sy(p.y),r:5,fill:"#08745e"});const title=document.createElementNS(ns,"title");title.textContent=p.year+": "+fmt(p.x)+", "+fmt(p.y);c.append(title);}
+     shape("text",{x:340,y:325,"text-anchor":"middle","font-size":12},x.label+" ("+x.unit+")");
+     shape("text",{x:65,y:15,"font-size":12},y.label+" ("+y.unit+")");
+     add(card,"p","Exploratory association only. Annual time-series trends, autocorrelation, reverse causation and omitted variables can distort this relationship. No causal or forecasting claim is made.");
+     const btn=add(card,"button","Download matched-year CSV");btn.type="button";btn.onclick=()=>{const csv="year,"+x.code+","+y.code+"\n"+a.pairs.map(p=>[p.year,p.x,p.y].join(",")).join("\n");const url=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));const link=document.createElement("a");link.href=url;link.download="civiclens-comparison.csv";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+    }
+   }
    for(const r of result.results){
     const card=add(out,"article","");add(card,"h3","Kenya · "+r.label);add(card,"small",r.provider+" · "+r.unit);
     if(!r.rows.length){add(card,"p","No published observation matches this request. No value estimated.");continue;}

@@ -14,3 +14,16 @@ assert.ok(queryEconomic("forecast debt",snapshot).error);
 assert.ok(queryEconomic("debt in KES",snapshot).error);
 assert.ok(queryEconomic("2026 budget",snapshot).error);
 console.log("11 economic search assertions passed (synthetic fixtures).");
+
+const {compareSeries}=require("../frontend/economic-search.js");
+const a={rows:[{year:2000,value:1},{year:2001,value:2},{year:2002,value:3},{year:2003,value:4}]};
+const b={rows:[{year:2000,value:3},{year:2001,value:5},{year:2002,value:7},{year:2004,value:99}]};
+const c=compareSeries(a,b);
+assert.equal(c.pairs.length,3);
+assert.equal(c.r,1);
+assert.equal(c.slope,2);
+assert.equal(c.intercept,1);
+assert.equal(c.r2,1);
+assert.ok(compareSeries(a,{rows:[]}).error);
+assert.ok(compareSeries(a,{rows:a.rows.map(r=>({...r,value:2}))}).error);
+console.log("7 comparative analysis assertions passed (synthetic fixtures).");
