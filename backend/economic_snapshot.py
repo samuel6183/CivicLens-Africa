@@ -41,18 +41,19 @@ def build(out):
             except (httpx.HTTPError, ValueError, TypeError, KeyError) as exc:
                 item["error"] = type(exc).__name__
             data[code] = item
-        code = "IMF.GGXWDG_NGDP"
-        url = "https://www.imf.org/external/datamapper/api/v1/GGXWDG_NGDP/KEN"
-        item = {"source": url, "retrieved_at": now.isoformat(), "rows": [], "status": "unavailable", "provider": "IMF WEO", "note": "Historical years through 2024 only; WEO estimates may be revised."}
-        try:
-            response = client.get(url)
-            response.raise_for_status()
-            values = response.json()["values"]["GGXWDG_NGDP"]["KEN"]
-            item["rows"] = [{"year":int(y),"value":v} for y,v in sorted(values.items()) if y.isdigit() and 2000 <= int(y) <= min(2024, now.year-2) and isinstance(v,(int,float)) and not isinstance(v,bool) and math.isfinite(v)]
-            item["status"] = "available" if item["rows"] else "no_observations"
-        except (httpx.HTTPError, ValueError, TypeError, KeyError, AttributeError) as exc:
-            item["error"] = type(exc).__name__
-        data[code] = item
+        for indicator in ("GGXWDG_NGDP","NGDP","GGXONLB_NGDP","GGXCNL_NGDP"):
+            url = f"https://www.imf.org/external/datamapper/api/v1/{indicator}/KEN"
+            code = "IMF."+indicator
+            item = {"source": url, "retrieved_at": now.isoformat(), "rows": [], "status": "unavailable", "provider": "IMF WEO", "note": "Historical years through 2024 only; WEO estimates may be revised."}
+            try:
+                response = client.get(url)
+                response.raise_for_status()
+                values = response.json()["values"][indicator]["KEN"]
+                item["rows"] = [{"year":int(y),"value":v} for y,v in sorted(values.items()) if y.isdigit() and 2000 <= int(y) <= min(2024, now.year-2) and isinstance(v,(int,float)) and not isinstance(v,bool) and math.isfinite(v)]
+                item["status"] = "available" if item["rows"] else "no_observations"
+            except (httpx.HTTPError, ValueError, TypeError, KeyError, AttributeError) as exc:
+                item["error"] = type(exc).__name__
+            data[code] = item
     (out / "economic-snapshot.json").write_text(json.dumps(data, allow_nan=False), encoding="utf-8")
     with (out / "economic-snapshot.csv").open("w", newline="", encoding="utf-8") as handle:
         writer = csv.writer(handle)
