@@ -1,6 +1,8 @@
 name: Publish public dashboard
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '20 4 * * 1'
   push:
     branches: [main]
 permissions:
@@ -33,6 +35,14 @@ jobs:
           sed -i 's/href="index.html"/href="directory.html"/' site/index.html
           sed -i 's@<p><a href="records.html">[^<]*</a></p>@@;s/href="public.html"/href="index.html"/' site/directory.html
           touch site/.nojekyll
+      - name: Ingest official PDF sources
+        run: python -m backend.public_ingestion frontend/documents.json site
+      - name: Keep SQL database as internal workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: civic-document-sqlite
+          path: site/documents.sqlite
+      - run: rm site/documents.sqlite
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
