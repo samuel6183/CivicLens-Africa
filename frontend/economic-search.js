@@ -24,14 +24,14 @@ function queryEconomic(query,snapshot){
  if(!chosen.length)return {error:"No supported economic indicator found. Try 2005 debt, 2020 inflation, or 2010 to 2025 GDP growth."};
  if(/\b(gdp)\b/.test(query.toLowerCase())&&/\bdebt\b/.test(query.toLowerCase())&&!/\b(compare|versus|vs|and)\b/.test(query.toLowerCase())){const i=chosen.findIndex(x=>x.code==="NY.GDP.MKTP.KD.ZG");if(i>=0)chosen.splice(i,1);}
  return {results:chosen.map(ind=>{
-  const item=snapshot[ind.code]||{}, all=(item.rows||[]).filter(r=>Number.isInteger(r.year)&&Number.isFinite(r.value)).sort((a,b)=>a.year-b.year);
+  const item=snapshot[ind.code]||{}, published=ind.provider==="IMF WEO"&&chosen.length===1&&((years.length>0&&op==="rows")||op==="latest"), sourceRows=published&&Array.isArray(item.all_rows)?item.all_rows:item.rows||[], all=sourceRows.filter(r=>Number.isInteger(r.year)&&Number.isFinite(r.value)).sort((a,b)=>a.year-b.year);
   const rows=all.filter(r=>!years.length||r.year>=years[0]&&r.year<=(years[1]??years[0]));
   let selected=rows,summary=null;
   if(rows.length&&op==="max")selected=rows.filter(r=>r.value===Math.max(...rows.map(x=>x.value)));
   if(rows.length&&op==="min")selected=rows.filter(r=>r.value===Math.min(...rows.map(x=>x.value)));
-  if(rows.length&&op==="latest")selected=rows.slice(-1);
+  if(rows.length&&op==="latest")selected=rows.filter(r=>r.classification!=="projection").slice(-1);
   if(rows.length&&op==="mean")summary=rows.reduce((s,r)=>s+r.value,0)/rows.length;
-  return {...ind,rows:selected,summary,op,coverage:rows.length,requested:years.length? (years[1]??years[0])-years[0]+1:null,retrieved:item.retrieved_at, note:item.note};
+  return {...ind,rows:selected,summary,op,published,coverage:rows.length,requested:years.length? (years[1]??years[0])-years[0]+1:null,retrieved:item.retrieved_at, note:item.note};
  })};
 }
 function compareSeries(x,y){
@@ -54,7 +54,7 @@ if(typeof document!=="undefined"){
  form.addEventListener("submit",async e=>{
   e.preventDefault();const id=++serial;out.replaceChildren();add(out,"p","Searching published economic data…");
   try{
-   if(!cache){const response=await fetch("economic-snapshot.json");if(!response.ok)throw Error("Unavailable");cache=await response.json();}
+   if(!cache){const response=await fetch("economic-snapshot.json",{cache:"no-cache"});if(!response.ok)throw Error("Unavailable");cache=await response.json();}
    if(id!==serial)return;
    const result=queryEconomic(input.value,cache);out.replaceChildren();
    if(result.error){add(out,"p",result.error);return;}
@@ -83,18 +83,18 @@ if(typeof document!=="undefined"){
    }
    for(const r of result.results){
     const card=add(out,"article","");add(card,"h3","Kenya · "+r.label);add(card,"small",r.provider+" · "+r.unit);
-    if(!r.rows.length){add(card,"p","No published observation matches this request. No value estimated.");continue;}
+    if(!r.rows.length){add(card,"p","No matching "+(r.published?"published":"research-eligible")+" observation is available. No value invented.");continue;}
     if(r.summary!==null)add(card,"h2","Mean: "+fmt(r.summary)+" "+r.unit);
-    else if(r.rows.length===1)add(card,"h2",r.rows[0].year+": "+fmt(r.rows[0].value)+" "+r.unit);
+    else if(r.rows.length===1){add(card,"h2",r.rows[0].year+": "+fmt(r.rows[0].value)+" "+r.unit);if(r.published)add(card,"p","Source status: "+(r.rows[0].classification||"unverified").replaceAll("_"," "));}
     else{
-     const table=add(card,"table",""), header=add(table,"tr","");add(header,"th","Year");add(header,"th",r.unit);
-     for(const row of r.rows){const tr=add(table,"tr","");add(tr,"td",row.year);add(tr,"td",fmt(row.value));}
+     const table=add(card,"table",""), header=add(table,"tr","");add(header,"th","Year");add(header,"th",r.unit);if(r.published)add(header,"th","Source status");
+     for(const row of r.rows){const tr=add(table,"tr","");add(tr,"td",row.year);add(tr,"td",fmt(row.value));if(r.published)add(tr,"td",(row.classification||"unverified").replaceAll("_"," "));}
     }
-    add(card,"p",r.coverage+" available annual observations"+(r.requested!==null?" of "+r.requested+" requested years":"")+" · "+(r.op==="rows"?"Historical data":r.op==="mean"?"Arithmetic mean":r.op==="max"?"Maximum":r.op==="min"?"Minimum":"Latest available"));
+    add(card,"p",r.coverage+" available annual observations"+(r.requested!==null?" of "+r.requested+" requested years":"")+" · "+(r.op==="rows"?(r.published?"Published IMF series (may include estimates and projections)":"Historical data"):r.op==="mean"?"Arithmetic mean":r.op==="max"?"Maximum":r.op==="min"?"Minimum":"Latest available"));
     if(r.retrieved)add(card,"small","Retrieved "+r.retrieved.slice(0,10));
     if(r.note)add(card,"p",r.note);
     const link=add(card,"a","View original source");link.href=r.provider==="IMF WEO"?"https://www.imf.org/external/datamapper/GGXWDG_NGDP@WEO/KEN":"https://data.worldbank.org/indicator/"+r.code+"?locations=KE";
-    const chart=add(card,"button","Explore indicator chart");chart.type="button";chart.style.marginLeft="12px";chart.onclick=()=>{const select=document.getElementById("indicator");select.value=r.code;select.dispatchEvent(new Event("change"));document.getElementById("economics").scrollIntoView();};
+    const chart=add(card,"button",r.published?"Explore latest IMF outlook":"Explore indicator chart");chart.type="button";chart.style.marginLeft="12px";chart.onclick=()=>{if(r.published){document.getElementById("imf-latest").scrollIntoView();return;}const select=document.getElementById("indicator");select.value=r.code;select.dispatchEvent(new Event("change"));document.getElementById("economics").scrollIntoView();};
    }
   }catch(err){if(id===serial){out.replaceChildren();add(out,"p","Published economic snapshot unavailable. Please try again.");}}
  });

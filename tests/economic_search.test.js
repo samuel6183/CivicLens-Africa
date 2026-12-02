@@ -27,3 +27,12 @@ assert.equal(c.r2,1);
 assert.ok(compareSeries(a,{rows:[]}).error);
 assert.ok(compareSeries(a,{rows:a.rows.map(r=>({...r,value:2}))}).error);
 console.log("7 comparative analysis assertions passed (synthetic fixtures).");
+
+const recent={"IMF.GGXWDG_NGDP":{rows:[{year:2024,value:60}],all_rows:[{year:2024,value:60,classification:"actual"},{year:2025,value:62,classification:"estimate_or_unverified"},{year:2026,value:63,classification:"estimate_or_unverified"},{year:2027,value:64,classification:"projection"}]},"NY.GDP.MKTP.KD.ZG":{rows:[{year:2024,value:5},{year:2025,value:6}]}};
+assert.equal(queryEconomic("2025 debt",recent).results[0].rows[0].classification,"estimate_or_unverified");
+assert.equal(queryEconomic("2027 debt",recent).results[0].rows[0].classification,"projection");
+assert.equal(queryEconomic("latest debt",recent).results[0].rows[0].year,2026);
+assert.equal(queryEconomic("average debt",recent).results[0].summary,60);
+assert.equal(queryEconomic("compare debt and GDP",recent).results[0].rows.length,1);
+assert.equal(queryEconomic("2024 to 2027 debt",recent).results[0].rows.length,4);
+console.log("6 recent IMF search assertions passed (synthetic fixtures).");
