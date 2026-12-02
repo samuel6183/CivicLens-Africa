@@ -25,6 +25,7 @@ jobs:
           python-version: '3.12'
       - run: pip install -r requirements.txt
       - run: python -m unittest discover -s tests -v
+      - run: node --check frontend/forecast.js
       - run: node --check frontend/public.js
       - run: node --check frontend/economic-search.js
       - run: node tests/economic_search.test.js
