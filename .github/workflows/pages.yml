@@ -6,7 +6,8 @@ on:
   push:
     branches: [main]
 permissions:
-  contents: read
+  contents: write
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -42,6 +43,25 @@ jobs:
           sed -i 's@<p><a href="records.html">[^<]*</a></p>@@;s/href="public.html"/href="index.html"/' site/directory.html
           cp frontend/methodology.html frontend/sitemap.xml site/
           touch site/.nojekyll
+      - name: Restore persistent World Bank backup
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p backup
+          if git fetch origin refs/heads/economic-data-backup:refs/remotes/origin/economic-data-backup; then
+            git show origin/economic-data-backup:world-bank.json > backup/world-bank.json
+          else
+            mkdir -p bootstrap
+            gh run download 46924282853 --name github-pages --dir bootstrap
+            python - <<'PY'
+          import tarfile,json
+          with tarfile.open("bootstrap/artifact.tar") as t:
+              n=next(n for n in t.getnames() if n.rsplit("/",1)[-1]=="economic-snapshot.json")
+              d=json.load(t.extractfile(n))
+          with open("backup/world-bank.json","w") as f:
+              json.dump({k:v for k,v in d.items() if not k.startswith("IMF.") and v.get("status")=="available"},f)
+          PY
+          fi
       - name: Build economic data snapshot
         run: python -m backend.economic_snapshot site
       - name: Verify critical economic coverage before publication
@@ -55,6 +75,24 @@ jobs:
             site/data-health.json
             site/imf-acquisition-audit.json
           if-no-files-found: warn
+      - name: Persist validated World Bank backup
+        run: |
+          python -m backend.persist_world_bank site/economic-snapshot.json backup/world-bank.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git worktree add --detach /tmp/civiclens-backup HEAD
+          if git show-ref --verify --quiet refs/remotes/origin/economic-data-backup; then
+            git -C /tmp/civiclens-backup checkout -B economic-data-backup origin/economic-data-backup
+          else
+            git -C /tmp/civiclens-backup checkout --orphan economic-data-backup
+            git -C /tmp/civiclens-backup rm -rf .
+          fi
+          cp backup/world-bank.json /tmp/civiclens-backup/world-bank.json
+          git -C /tmp/civiclens-backup add world-bank.json
+          if ! git -C /tmp/civiclens-backup diff --cached --quiet; then
+            git -C /tmp/civiclens-backup commit -m "Retain validated World Bank observations"
+            git -C /tmp/civiclens-backup push origin HEAD:refs/heads/economic-data-backup
+          fi
       - name: Evaluate time-series models
         run: python -m backend.forecast_analysis site
       - name: Evaluate debt-specific models and scenarios

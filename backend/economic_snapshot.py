@@ -4,6 +4,7 @@ import json
 import math
 import sys
 import time
+from backend.world_bank import retrieve_series, retain_previous
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -32,37 +33,18 @@ def build(out):
     now = datetime.now(timezone.utc)
     data = {}
     previous = {}
+    backup=Path("backup/world-bank.json")
+    if backup.exists():
+        try: previous=json.loads(backup.read_text())
+        except (ValueError,OSError): pass
     with httpx.Client(timeout=15, follow_redirects=True) as client:
-        try:
-            prior=client.get("https://samuel6183.github.io/CivicLens-Africa/economic-snapshot.json",timeout=15)
-            prior.raise_for_status()
-            if len(prior.content)<5_000_000 and isinstance(prior.json(),dict): previous=prior.json()
-        except (httpx.HTTPError,ValueError): pass
         for code in INDICATORS:
-            url = f"https://api.worldbank.org/v2/country/KEN/indicator/{code}"
-            item = {"source": url, "retrieved_at": now.isoformat(), "rows": [], "status": "unavailable"}
-            errors=[]
-            for attempt in range(3):
-                try:
-                    response = client.get(url, params={"format":"json","date":f"1980:{now.year}","per_page":100,"source":2})
-                    response.raise_for_status()
-                    item["rows"] = normalize(response.json(), code)
-                    item["status"] = "available" if item["rows"] else "no_observations"
-                    break
-                except (httpx.HTTPError, ValueError, TypeError, KeyError, AttributeError) as exc:
-                    errors.append(type(exc).__name__)
-                    if attempt<2: time.sleep(2**attempt)
-            # Reuse only validated prior World Bank series, never label cached data as fresh.
-            if item["status"]=="unavailable":
-                try:
-                    old=previous.get(code,{})
-                    age=(now-datetime.fromisoformat(old["retrieved_at"])).total_seconds()/86400
-                    cached=old["rows"]
-                    if old["source"]==url and 0<=age<=30 and old["status"]=="available" and cached and all(isinstance(r["year"],int) and 1980<=r["year"]<=now.year and isinstance(r["value"],(int,float)) and math.isfinite(r["value"]) for r in cached) and len({r["year"] for r in cached})==len(cached):
-                        item=dict(old,cache_status="retained_previous",checked_at=now.isoformat(),acquisition_errors=errors)
-                except (KeyError,ValueError,TypeError,AttributeError): pass
-            if errors: item["acquisition_errors"]=errors
-            data[code] = item
+            item=retrieve_series(client,code,now,normalize)
+            if item["status"]!="available":
+                retained=retain_previous(previous.get(code,{}),code,now)
+                if retained:
+                    item=dict(retained, acquisition_errors=item.get("acquisition_errors",[]))
+            data[code]=item
         weo, attempts = retrieve_weo(client, now)
         data.update(weo)
         for indicator in ("GGXWDG_NGDP","NGDP","GGXONLB_NGDP","GGXCNL_NGDP"):
