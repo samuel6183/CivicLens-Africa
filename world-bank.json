@@ -2,7 +2,7 @@
   "FP.CPI.TOTL.ZG": {
     "acquisition": "json",
     "acquisition_url": "https://api.worldbank.org/v2/country/KEN/indicator/FP.CPI.TOTL.ZG?format=json&date=1980%3A2026&per_page=100&source=2",
-    "retrieved_at": "2026-12-02T17:24:04.397938+00:00",
+    "retrieved_at": "2026-12-04T05:14:53.516080+00:00",
     "rows": [
       {
         "value": 13.8581814562483,
@@ -195,7 +195,7 @@
   "GC.REV.XGRT.GD.ZS": {
     "acquisition": "json",
     "acquisition_url": "https://api.worldbank.org/v2/country/KEN/indicator/GC.REV.XGRT.GD.ZS?format=json&date=1980%3A2026&per_page=100&source=2",
-    "retrieved_at": "2026-12-02T17:24:04.397938+00:00",
+    "retrieved_at": "2026-12-04T05:14:53.516080+00:00",
     "rows": [
       {
         "value": 19.5621058827303,
@@ -244,7 +244,7 @@
   "GC.XPN.TOTL.GD.ZS": {
     "acquisition": "json",
     "acquisition_url": "https://api.worldbank.org/v2/country/KEN/indicator/GC.XPN.TOTL.GD.ZS?format=json&date=1980%3A2026&per_page=100&source=2",
-    "retrieved_at": "2026-12-02T17:24:04.397938+00:00",
+    "retrieved_at": "2026-12-04T05:14:53.516080+00:00",
     "rows": [
       {
         "value": 20.53749523364,
@@ -293,7 +293,7 @@
   "NY.GDP.MKTP.CN": {
     "acquisition": "json",
     "acquisition_url": "https://api.worldbank.org/v2/country/KEN/indicator/NY.GDP.MKTP.CN?format=json&date=1980%3A2026&per_page=100&source=2",
-    "retrieved_at": "2026-12-02T17:24:04.397938+00:00",
+    "retrieved_at": "2026-12-04T05:14:53.516080+00:00",
     "rows": [
       {
         "value": 53910002000,
@@ -679,7 +679,7 @@
   "NY.GDP.PCAP.CD": {
     "acquisition": "json",
     "acquisition_url": "https://api.worldbank.org/v2/country/KEN/indicator/NY.GDP.PCAP.CD?format=json&date=1980%3A2026&per_page=100&source=2",
-    "retrieved_at": "2026-12-02T17:24:04.397938+00:00",
+    "retrieved_at": "2026-12-04T05:14:53.516080+00:00",
     "rows": [
       {
         "value": 453.558973444809,
@@ -872,7 +872,7 @@
   "SL.UEM.TOTL.ZS": {
     "acquisition": "json",
     "acquisition_url": "https://api.worldbank.org/v2/country/KEN/indicator/SL.UEM.TOTL.ZS?format=json&date=1980%3A2026&per_page=100&source=2",
-    "retrieved_at": "2026-12-02T17:24:04.397938+00:00",
+    "retrieved_at": "2026-12-04T05:14:53.516080+00:00",
     "rows": [
       {
         "value": 2.78,
@@ -1021,7 +1021,7 @@
   "SP.POP.TOTL": {
     "acquisition": "json",
     "acquisition_url": "https://api.worldbank.org/v2/country/KEN/indicator/SP.POP.TOTL?format=json&date=1980%3A2026&per_page=100&source=2",
-    "retrieved_at": "2026-12-02T17:24:04.397938+00:00",
+    "retrieved_at": "2026-12-04T05:14:53.516080+00:00",
     "rows": [
       {
         "value": 16018459,
