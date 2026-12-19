@@ -2,7 +2,7 @@
   "FP.CPI.TOTL.ZG": {
     "acquisition": "json",
     "acquisition_url": "https://api.worldbank.org/v2/country/KEN/indicator/FP.CPI.TOTL.ZG?format=json&date=1980%3A2026&per_page=100&source=2",
-    "retrieved_at": "2026-12-17T10:58:51.712712+00:00",
+    "retrieved_at": "2026-12-19T10:03:40.760448+00:00",
     "rows": [
       {
         "value": 13.8581814562483,
@@ -243,8 +243,8 @@
   },
   "GC.XPN.TOTL.GD.ZS": {
     "acquisition": "json",
-    "acquisition_url": "https://api.worldbank.org/v2/country/KEN/indicator/GC.XPN.TOTL.GD.ZS?format=json&date=1980%3A2026&per_page=100&source=2",
-    "retrieved_at": "2026-12-17T10:58:51.712712+00:00",
+    "acquisition_url": "https://api.worldbank.org/v2/en/country/ke/indicator/GC.XPN.TOTL.GD.ZS?format=json&date=1980%3A2026&per_page=100&source=2",
+    "retrieved_at": "2026-12-19T10:03:40.760448+00:00",
     "rows": [
       {
         "value": 20.53749523364,
@@ -1021,7 +1021,7 @@
   "SP.POP.TOTL": {
     "acquisition": "json",
     "acquisition_url": "https://api.worldbank.org/v2/en/country/ke/indicator/SP.POP.TOTL?format=json&date=1980%3A2026&per_page=100&source=2",
-    "retrieved_at": "2026-12-18T10:34:48.983799+00:00",
+    "retrieved_at": "2026-12-19T10:03:40.760448+00:00",
     "rows": [
       {
         "value": 16018459,
