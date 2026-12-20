@@ -1,5 +1,11 @@
 # CivicLens Africa | Public intelligence and economic data
 
+## Learning notebook and production pathway
+
+[Start here: context, theory, method selection and executed examples](notebooks/Project_Context_and_Methods.ipynb) · [Production readiness and release guide](docs/PRODUCTION_READINESS.md) · [Automated notebook checks](https://github.com/samuel6183/CivicLens-Africa/actions/workflows/learning-notebook.yml)
+
+Open the notebook in GitHub or run it in Jupyter from the repository root. For code-only verification: `python -m pip install -r requirements-learning.txt` then `python scripts/check_learning_notebook.py`. Existing research, application code and deployment settings are preserved. The new notebook tests do not certify live production.
+
 ![Focus](https://img.shields.io/badge/Focus-Public%20Data-17698a) ![Scope](https://img.shields.io/badge/Scope-Research%20Prototype-405c87) ![Stack](https://img.shields.io/badge/Stack-Python%20%2B%20FastAPI-0d766e)
 
 **Explore:** [Case study](CASE_STUDY.md) · [Architecture](docs/architecture.md) · [Run locally](#try-locally)
